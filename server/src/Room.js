@@ -191,7 +191,21 @@ class Room {
 
   async consume(socketId, producerId, rtpCapabilities) {
     // Verify the router can deliver this producer to the consumer
+    console.log(`[consume] producerId=${producerId}, consumer rtpCapabilities:`, JSON.stringify(rtpCapabilities, null, 2));
+    
+    const producer = Array.from(this.peers.values())
+      .flatMap(p => Array.from(p.producers.values()))
+      .find(p => p.id === producerId);
+    
+    if (producer) {
+      console.log(`[consume] producer codec info:`, {
+        kind: producer.kind,
+        rtpParameters: JSON.stringify(producer.rtpParameters, null, 2),
+      });
+    }
+    
     if (!this.router.canConsume({ producerId, rtpCapabilities })) {
+      console.error(`[consume] canConsume returned false for producerId=${producerId}`);
       throw new Error('Cannot consume – incompatible RTP capabilities');
     }
 

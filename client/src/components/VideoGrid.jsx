@@ -36,17 +36,17 @@ export default function VideoGrid({
       });
     }
 
-    if (cameraTrack) {
-      peerCameraTiles.push({
-        key: `${peerId}-camera`,
-        kind: 'video',
-        track: cameraTrack.track,
-        displayName: peer.displayName,
-        showVideo: true,
-        tileClassName: '',
-        videoClassName: '',
-      });
-    }
+    // Always push camera tile, even if track is not yet available (network delay)
+    // showVideo will be false until track arrives, displaying placeholder avatar
+    peerCameraTiles.push({
+      key: `${peerId}-camera`,
+      kind: 'video',
+      track: cameraTrack ? cameraTrack.track : null,
+      displayName: peer.displayName,
+      showVideo: !!cameraTrack,
+      tileClassName: '',
+      videoClassName: '',
+    });
 
     if (screenTrack) {
       peerScreenTiles.push({

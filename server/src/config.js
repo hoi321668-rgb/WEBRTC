@@ -65,7 +65,7 @@ module.exports = {
     ],
     enableUdp: true,
     enableTcp: true,
-    preferUdp: true,
+    preferUdp: false, // ⚠️ Prefer TCP fallback when UDP fails (NAT traversal)
     maxIncomingBitrate: 1_500_000,
     initialAvailableOutgoingBitrate: 1_000_000,
     // Enable SCTP for DataChannel (used for in-room chat)

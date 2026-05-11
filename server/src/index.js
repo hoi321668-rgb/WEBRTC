@@ -44,9 +44,15 @@ app.get('*', (_req, res) => {
 
 const io = new Server(server, {
   cors: {
-    origin: '*', // Allow Vite dev server during development
+    origin: function (origin, callback) {
+      // Allow all origins (including Ngrok URLs)
+      callback(null, true);
+    },
     methods: ['GET', 'POST'],
+    allowEIO3: true,
+    credentials: true,
   },
+  transports: ['websocket', 'polling'],
 });
 
 // ────────────────────────────────────────────────────────
